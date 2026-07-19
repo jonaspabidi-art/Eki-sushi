@@ -65,18 +65,25 @@
   <style>
     :root {
       --accent:       #b85c38;
-      --accent-light: #c96b47;
+      --accent-light: #ddb877;
       --accent-pale:  rgba(184,92,56,0.08);
-      --gold:         #c5a055;
-      --bg:           #faf8f4;
-      --bg2:          #f2ede6;
-      --card:         #ffffff;
-      --card2:        #ede8e0;
-      --border:       rgba(26,21,16,0.1);
-      --text:         #1c1714;
-      --muted:        #7a6f63;
+      --gold:         #c9a55c;
+      --bg:           #110f0d;
+      --bg2:          #f5efe2;
+      --card:         #1c1815;
+      --card2:        #262019;
+      --border:       rgba(255,255,255,0.09);
+      --text:         #f3ede1;
+      --muted:        #a89c8c;
       --serif:        'Noto Serif JP', serif;
       --sans:         'DM Sans', sans-serif;
+    }
+
+    /* Cream accent panels sit inside an otherwise dark page — flip text/border locally */
+    .om-oss-text, .showcase-text, #kontakt {
+      --text: #1c1714;
+      --muted: #7a6f63;
+      --border: rgba(26,21,16,0.12);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -113,7 +120,7 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 5vw;
       height: 66px;
-      background: rgba(250,248,244,0.92);
+      background: rgba(17,15,13,0.86);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -137,8 +144,8 @@
     }
     .nav-links a:hover { color: var(--text); }
     .nav-cta {
-      background: var(--accent) !important;
-      color: #fff !important;
+      background: var(--gold) !important;
+      color: #1c1714 !important;
       padding: 0.45rem 1.1rem;
       border-radius: 4px;
       font-size: 0.78rem !important;
@@ -152,8 +159,8 @@
       display: none;
       align-items: center;
       gap: 7px;
-      background: var(--accent);
-      color: #fff;
+      background: var(--gold);
+      color: #1c1714;
       text-decoration: none;
       font-size: 0.85rem;
       font-weight: 600;
@@ -179,7 +186,7 @@
     .mobile-menu {
       display: none;
       position: fixed; top: 66px; left: 0; right: 0;
-      background: rgba(250,248,244,0.98);
+      background: rgba(17,15,13,0.97);
       border-bottom: 1px solid var(--border);
       padding: 1.5rem 5vw 2rem;
       z-index: 99;
@@ -206,20 +213,20 @@
     /* Full-clarity background image */
     .hero-bg-img {
       position: absolute; inset: 0;
-      background: url('uploads/IMG_8442.jpg') center center / cover no-repeat;
+      background: url('uploads/IMG_8441.jpg') center 30% / cover no-repeat;
       z-index: 0;
     }
-    /* Light vignette at edges only */
+    /* Dark moody wash over the photo */
     .hero-bg {
       position: absolute; inset: 0; z-index: 1;
-      background: rgba(250,248,244,0.18);
+      background: linear-gradient(180deg, rgba(9,8,7,0.6) 0%, rgba(9,8,7,0.78) 100%);
     }
     /* Kanji watermark */
     .hero-kanji {
       position: absolute; z-index: 2;
       font-family: var(--serif);
       font-size: 28vw;
-      color: rgba(184,92,56,0.04);
+      color: rgba(201,165,92,0.07);
       top: 50%; left: 50%;
       transform: translate(-50%, -50%);
       pointer-events: none;
@@ -232,13 +239,13 @@
       max-width: 620px;
       width: 100%;
       display: flex; flex-direction: column; align-items: center;
-      background: rgba(250,248,244,0.72);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(17,15,13,0.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-radius: 20px;
       padding: 3rem 2.5rem;
-      border: 1px solid rgba(255,255,255,0.6);
-      box-shadow: 0 4px 40px rgba(184,92,56,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 4px 44px rgba(0,0,0,0.35);
     }
     .hero-tag {
       display: inline-block;
@@ -255,8 +262,8 @@
       object-fit: cover;
       margin: 0 auto 2rem;
       display: block;
-      border: 2px solid rgba(184,92,56,0.18);
-      box-shadow: 0 6px 28px rgba(184,92,56,0.13);
+      border: 2px solid rgba(201,165,92,0.3);
+      box-shadow: 0 6px 28px rgba(201,165,92,0.16);
     }
     h1 {
       font-family: var(--serif);
@@ -281,8 +288,8 @@
       display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
     }
     .btn-primary {
-      background: var(--accent);
-      color: #fff;
+      background: var(--gold);
+      color: #1c1714;
       padding: 0.9rem 2.2rem;
       border-radius: 4px;
       text-decoration: none;
@@ -333,7 +340,7 @@
     }
 
     /* ── MENY ── */
-    #meny { background: var(--bg2); }
+    #meny { background: var(--bg); }
     .menu-intro {
       max-width: 560px;
       color: var(--muted);
@@ -355,8 +362,8 @@
       transition: all 0.2s;
       min-height: 40px;
     }
-    .menu-tab:hover { border-color: var(--accent); color: var(--accent); }
-    .menu-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .menu-tab:hover { border-color: var(--gold); color: var(--gold); }
+    .menu-tab.active { background: var(--gold); border-color: var(--gold); color: #1c1714; }
     .menu-panel { display: none; }
     .menu-panel.active { display: block; }
     .menu-grid {
@@ -375,7 +382,7 @@
       gap: 1rem;
       transition: background 0.15s;
     }
-    .menu-item:hover { background: #f9f5f0; }
+    .menu-item:hover { background: var(--card2); }
     .menu-item-info { flex: 1; }
     .menu-item-name {
       font-size: 0.9rem; font-weight: 500;
@@ -401,7 +408,7 @@
       color: var(--accent);
       padding: 1rem 1.3rem 0.6rem;
       grid-column: 1 / -1;
-      background: var(--bg2);
+      background: var(--card2);
       border-bottom: 1px solid var(--border);
     }
 
@@ -503,7 +510,7 @@
     }
     .hours-table { width: 100%; border-collapse: collapse; }
     .hours-table tr { border-bottom: 1px solid var(--border); }
-    .hours-table td { padding: 0.85rem 0; font-size: 0.9rem; }
+    .hours-table td { padding: 0.85rem 0; font-size: 0.9rem; color: var(--text); }
     .hours-table td:last-child { text-align: right; color: var(--muted); }
     .hours-table tr.today td { color: var(--accent); font-weight: 600; }
     .hours-table tr.closed td { opacity: 0.45; }
@@ -546,7 +553,7 @@
     }
 
     /* ── FOOTER ── */
-    footer { background: #1c1714; border-top: 1px solid rgba(255,255,255,0.06); }
+    footer { background: var(--bg); border-top: 1px solid rgba(255,255,255,0.06); }
     .footer-inner {
       max-width: 1200px; margin: 0 auto;
       padding: 4rem 5vw 3rem;
@@ -652,7 +659,7 @@
     <span class="hero-tag anim">Göteborg · Hisingen</span>
     <img src="uploads/logo-1776849222894.png" alt="Sushi Eki" class="hero-logo anim anim-delay-1" />
     <h1 class="anim anim-delay-2">Sushi, Poké<br>&amp; <em>Bento</em></h1>
-    <p class="hero-sub anim anim-delay-3">Färsk japansk mat tillagad med kärlek — traditionella smaker och moderna kreationer på Hisingen i Göteborg.</p>
+    <p class="hero-sub anim anim-delay-3">Äkta japansk mat tillagad med kärlek — traditionella smaker och moderna kreationer, handrullade för hand på Hisingen i Göteborg.</p>
     <div class="hero-btns anim anim-delay-4">
       <a href="#meny" class="btn-primary">Se menyn</a>
       <a href="#karta" class="btn-outline">Hitta hit</a>
@@ -826,8 +833,8 @@
   <p style="margin-top:1.5rem; font-size:0.78rem; color:var(--muted);">Vid allergi — prata gärna med personalen innan beställning.</p>
 
   <div style="margin-top:2.5rem; text-align:center;">
-    <a href="tel:+46314020400" style="display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;text-decoration:none;padding:0.9rem 2.2rem;border-radius:4px;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;transition:background 0.2s;"
-      onmouseover="this.style.background='#c96b47'" onmouseout="this.style.background='#b85c38'">
+    <a href="tel:+46314020400" style="display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#1c1714;text-decoration:none;padding:0.9rem 2.2rem;border-radius:4px;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;transition:background 0.2s;"
+      onmouseover="this.style.background='#ddb877'" onmouseout="this.style.background='#c9a55c'">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.9 11.5 19.79 19.79 0 01.87 2.86 2 2 0 012.85 1h3a2 2 0 012 1.72c.128.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l.97-.97a2 2 0 012.11-.45c.907.339 1.85.572 2.81.7A2 2 0 0122 16.92z"/></svg>
       Ring & beställ takeaway
     </a>
