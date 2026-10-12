@@ -40,7 +40,8 @@ public class CameraModeController : MonoBehaviour
     [Header("Viewmodel (vapnet i förstaperson)")]
     public Transform viewmodel;
     public Vector3 hipPosition = new Vector3(0.22f, -0.2f, 0.45f);
-    public Vector3 adsPosition = new Vector3(0f, -0.115f, 0.3f);
+    [Tooltip("Position när man siktar. Y väljs så att vapnets sikte hamnar mitt i bild.")]
+    public Vector3 adsPosition = new Vector3(0f, -0.065f, 0.28f);
 
     [Tooltip("Lagret som spelarens kropp ligger på")]
     public string playerBodyLayer = "PlayerBody";
